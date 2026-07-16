@@ -59,7 +59,7 @@ export default function Home() {
             transition={{ duration: 0.5, delay: 0.2 }}
           >
             <Link
-              href="#"
+              href="https://phmspsawyqvsezisldqy.supabase.co/storage/v1/object/public/releases/app-debug%20(10).apk"
               className="inline-flex items-center gap-2 bg-primary text-secondary px-8 py-4 rounded-full font-semibold text-lg transition-transform hover:scale-105 active:scale-95"
             >
               <Download className="w-6 h-6" />
@@ -80,17 +80,17 @@ export default function Home() {
             className="relative w-full max-w-[300px] aspect-[1/2] rounded-[2.5rem] bg-black/60 backdrop-blur-xl border-4 border-secondary/50 shadow-2xl overflow-hidden flex items-center justify-center"
           >
             <Image
-              src="https://via.placeholder.com/300x600/0a0a0a/ffffff?text=Sadeem+App"
+              src="https://phmspsawyqvsezisldqy.supabase.co/storage/v1/object/public/images/Screenshot_2026-07-16-18-35-08-663_com.zain.sadeem-edit.jpg"
               alt="Sadeem App Mockup"
               width={300}
               height={600}
-              className="object-cover w-full h-full opacity-80 mix-blend-screen"
+              className="object-cover w-full h-full"
             />
           </motion.div>
         </section>
 
         {/* Features Grid */}
-        <section className="w-full">
+        <section className="w-full mb-32">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
             {features.map((feature, index) => (
               <motion.div
@@ -108,6 +108,82 @@ export default function Home() {
                 <p className="text-primary/70">{feature.description}</p>
               </motion.div>
             ))}
+          </div>
+        </section>
+
+        {/* App Showcase */}
+        <section className="w-full overflow-hidden flex flex-col items-center">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.6 }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-3xl md:text-5xl font-bold tracking-tight mb-4">
+              Beautifully Crafted
+            </h2>
+            <p className="text-primary/70 text-lg max-w-2xl mx-auto">
+              Every pixel designed with intent to give you the most fluid, immersive experience possible.
+            </p>
+          </motion.div>
+
+          <div className="relative w-full max-w-[100vw] left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] overflow-hidden flex pb-12">
+            <motion.div
+              animate={{ x: ["0%", "-50%"] }}
+              transition={{
+                duration: 20,
+                repeat: Infinity,
+                ease: "linear",
+              }}
+              className="flex gap-8 px-4"
+            >
+              {/* Double the images for seamless loop */}
+              {[...Array(2)].map((_, i) => (
+                <div key={i} className="flex gap-8">
+                  <div className="relative w-[250px] md:w-[300px] aspect-[1/2] rounded-[2rem] border-[3px] border-secondary/30 shadow-2xl overflow-hidden flex-shrink-0 bg-black">
+                    <Image
+                      src="https://phmspsawyqvsezisldqy.supabase.co/storage/v1/object/public/images/Screenshot_2026-07-16-18-35-08-663_com.zain.sadeem-edit.jpg"
+                      alt="Sadeem Screen 1"
+                      width={300}
+                      height={600}
+                      className="object-cover w-full h-full"
+                    />
+                  </div>
+                  <div className="relative w-[250px] md:w-[300px] aspect-[1/2] rounded-[2rem] border-[3px] border-secondary/30 shadow-2xl overflow-hidden flex-shrink-0 bg-black">
+                    <Image
+                      src="https://phmspsawyqvsezisldqy.supabase.co/storage/v1/object/public/images/Screenshot_2026-07-16-18-35-36-575_com.zain.sadeem-edit.jpg"
+                      alt="Sadeem Screen 2"
+                      width={300}
+                      height={600}
+                      className="object-cover w-full h-full"
+                    />
+                  </div>
+                  <div className="relative w-[250px] md:w-[300px] aspect-[1/2] rounded-[2rem] border-[3px] border-secondary/30 shadow-2xl overflow-hidden flex-shrink-0 bg-black">
+                    <Image
+                      src="https://phmspsawyqvsezisldqy.supabase.co/storage/v1/object/public/images/Screenshot_2026-07-16-18-35-51-737_com.zain.sadeem.jpg"
+                      alt="Sadeem Screen 3"
+                      width={300}
+                      height={600}
+                      className="object-cover w-full h-full"
+                    />
+                  </div>
+                  <div className="relative w-[250px] md:w-[300px] aspect-[1/2] rounded-[2rem] border-[3px] border-secondary/30 shadow-2xl overflow-hidden flex-shrink-0 bg-black">
+                    <Image
+                      src="https://phmspsawyqvsezisldqy.supabase.co/storage/v1/object/public/images/Screenshot_2026-07-16-18-36-00-183_com.zain.sadeem-edit.jpg"
+                      alt="Sadeem Screen 4"
+                      width={300}
+                      height={600}
+                      className="object-cover w-full h-full"
+                    />
+                  </div>
+                </div>
+              ))}
+            </motion.div>
+
+            {/* Gradient fading edges for the marquee */}
+            <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+            <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
           </div>
         </section>
       </div>
